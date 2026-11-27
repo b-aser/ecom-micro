@@ -1,0 +1,10 @@
+{
+  "$schema": "https://assets.requestly.com/local/v1.21.0/metadata.json",
+  "type": "api",
+  "entryType": "http",
+  "id": "88675c95-fbb3-42f1-a6d0-84f5d4a4e309",
+  "rank": "",
+  "url": "{{ORDER_SERVICE_URL}}/health-status",
+  "method": "GET",
+  "contentType": "none"
+}

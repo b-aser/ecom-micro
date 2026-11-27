@@ -1,0 +1,28 @@
+import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { Pool } from "pg";
+import * as schema from "../db/schema";
+import { jwt,openAPI } from "better-auth/plugins";
+
+const db = drizzle(new Pool({ connectionString: process.env.DATABASE_URL }), {
+  schema,
+});
+
+export const auth = betterAuth({
+  database: drizzleAdapter(db, { provider: "pg", schema }),
+  baseURL: process.env.BETTER_AUTH_URL || "http://localhost:8000",
+  trustedOrigins: ["http://localhost:3001", "http://localhost:8001", "http://localhost:8002","http://localhost:8003"],
+  emailAndPassword: { enabled: true },
+  socialProviders: {
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+    },
+  },
+  plugins: [
+    openAPI(),
+    jwt()
+  ]
+});
+

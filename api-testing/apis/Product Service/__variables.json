@@ -1,0 +1,18 @@
+{
+  "$schema": "https://assets.requestly.com/local/v1.21.0/collection-variables.json",
+  "PRODOCT_SERVICE_URL": {
+    "id": "bafff498-0afa-49a6-86c3-c8eb712df3e5",
+    "syncValue": "http://localhost:8003",
+    "type": "string",
+    "isEnabled": true,
+    "rank": "hmwylgiti",
+    "createdAt": "2026-11-27T10:41:20.909Z",
+    "updatedAt": "2026-11-27T10:41:20.909Z",
+    "createdBy": null,
+    "updatedBy": null,
+    "valueSource": {
+      "kind": "inline"
+    },
+    "overrideMeta": null
+  }
+}

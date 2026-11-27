@@ -1,0 +1,14 @@
+{
+  "$schema": "https://assets.requestly.com/local/v1.21.0/collection-variables.json",
+  "PAYMENT_SERVICE_URL": {
+    "id": "ac3c5539-d503-4200-ad25-7c6077d31052",
+    "syncValue": "http://localhost:8001",
+    "type": "string",
+    "isEnabled": true,
+    "rank": "hmwylhw3a",
+    "valueSource": {
+      "kind": "inline"
+    },
+    "overrideMeta": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://assets.requestly.com/local/v1.21.0/collection-variables.json",
+  "AUTH_SERVICE_URL": {
+    "id": "7554af89-bd87-425f-8c04-9f16a43bea5c",
+    "syncValue": "http://localhost:8000",
+    "type": "string",
+    "isEnabled": true,
+    "rank": "hmwyp8be2",
+    "valueSource": {
+      "kind": "inline"
+    },
+    "overrideMeta": null
+  }
+}

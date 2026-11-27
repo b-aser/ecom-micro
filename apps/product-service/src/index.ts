@@ -2,28 +2,29 @@ import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 
-const app = new Hono().basePath("/api");
+const app = new Hono();
 
 app.use(
   "/*",
   cors({
     origin: ["http://localhost:3002", "http://localhost:3003"],
-    // allowHeaders: ['X-Custom-Header', 'Upgrade-Insecure-Requests'],
-    // allowMethods: ['POST', 'GET', 'OPTIONS'],
-    // exposeHeaders: ['Content-Length', 'X-Kuma-Revision'],
-    // maxAge: 600,
     credentials: true,
   }),
 );
 
-app.get("/", (c) => {
-  return c.text("Hello Hono!");
+app.get("/health-status", (c) => {
+  return c.json({
+    status : "OK",
+    uptime: process.uptime(),
+    timestamp: Date.now(),
+    message: "Product Service is running"
+  });
 });
 
 serve(
   {
     fetch: app.fetch,
-    port: 4000,
+    port: 8003,
   },
   (info) => {
     console.log(`Product Service is running on http://localhost:${info.port}`);
