@@ -70,7 +70,7 @@ export function LoginForm({
         type: "success",
         description: "Logged-in Successfully!",
       });
-      router.push("/dashboard");
+      router.push("/products");
     } catch {
       toast.add({
         type: "error",

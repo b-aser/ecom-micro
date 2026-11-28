@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { auth } from "./lib/auth";
@@ -17,7 +18,15 @@ app.get("/health-status", (c) => {
 app.use(
   "/auth/*",
   cors({
-    origin: ["http://localhost:8001", "http://localhost:8002", "http://localhost:8003"],
+    origin: [
+      "http://localhost:3000",
+      "http://localhost:3001",
+      "http://localhost:3002",
+      "http://localhost:3003",
+      "http://localhost:8001",
+      "http://localhost:8002",
+      "http://localhost:8003",
+    ],
     credentials: true,
   }),
 );

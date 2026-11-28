@@ -8,6 +8,7 @@ import ShoppingCartIcon from "./ShoppingCartIcon";
 import { Button } from "./ui/button";
 import { authClient } from "@/lib/auth-client";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { ProfileButton } from "./ProfileButton";
 
 const Navbar = () => {
   const { data: session } = authClient.useSession();
@@ -37,21 +38,23 @@ const Navbar = () => {
         <Bell className="w-4 h-4 text-gray-600" />
         <ShoppingCartIcon />
         {user ? (
-          <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-            <Avatar className="h-8 w-8 rounded-lg">
-              <AvatarImage
-                src={user.image ?? undefined}
-                alt={user.name ?? "User"}
-              />
-              <AvatarFallback className="rounded-lg">
-                {user.name ? user.name.slice(0, 2).toUpperCase() : "U"}
-              </AvatarFallback>
-            </Avatar>
-            <div className="grid flex-1 text-left text-sm leading-tight">
-              <span className="truncate font-medium">{user.name}</span>
-              <span className="truncate text-xs">{user.email}</span>
-            </div>
-          </div>
+          // <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+          //   <Avatar className="h-8 w-8 rounded-lg">
+          //     <AvatarImage
+          //       src={user.image ?? undefined}
+          //       alt={user.name ?? "User"}
+          //     />
+          //     <AvatarFallback className="rounded-lg">
+          //       {user.name ? user.name.slice(0, 2).toUpperCase() : "U"}
+          //     </AvatarFallback>
+          //   </Avatar>
+          //   <div className="grid flex-1 text-left text-sm leading-tight">
+          //     <span className="truncate font-medium">{user.name}</span>
+          //     <span className="truncate text-xs">{user.email}</span>
+          //   </div>
+          //   <ProfileButton/>
+          // </div>
+          <ProfileButton />
         ) : (
           <div className="space-x-2">
             <Link href="/sign-in">
