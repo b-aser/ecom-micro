@@ -4,7 +4,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "../db/schema";
-import { admin, jwt,openAPI } from "better-auth/plugins";
+import { admin, jwt, openAPI } from "better-auth/plugins";
 
 const db = drizzle(new Pool({ connectionString: process.env.DATABASE_URL }), {
   schema,
@@ -29,10 +29,26 @@ export const auth = betterAuth({
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     },
   },
+  session: {
+    cookieCache: {
+      enabled: true,
+      maxAge: 5 * 60, // 5 minutes cache
+      strategy: "jwt",
+    },
+  },
   plugins: [
     openAPI(),
-    jwt(),
-    admin()
-  ]
+    jwt({
+      jwks: {
+        keyPairConfig: {
+          alg: "ES256",
+        },
+      },
+      sessionCookieCache: true,
+      jwt: {
+        expirationTime: 15 * 60,
+      },
+    }),
+    admin(),
+  ],
 });
-
