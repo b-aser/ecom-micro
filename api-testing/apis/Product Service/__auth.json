@@ -1,4 +1,5 @@
 {
   "$schema": "https://assets.requestly.com/local/v1.21.0/auth.json",
-  "type": "inherit"
+  "type": "bearer_token",
+  "token": ""
 }

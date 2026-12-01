@@ -7,7 +7,7 @@ import {
   adminOnly,
 } from "./middleware/authMiddleware.js";
 import productRoute from "./routes/product.route.js";
-import catagoryRoute from "./routes/catagory.route.js";
+import catagoryRoute from "./routes/category.route.js";
 import { error } from "console";
 
 const app = new Hono<AuthEnv>();
@@ -38,7 +38,7 @@ app.get("/test", jwtMiddleware, (c) => {
 });
 
 app.route("/products", productRoute);
-app.route("/catagories", catagoryRoute);
+app.route("/categories", catagoryRoute);
 
 app.onError((err, c) => {
   console.log(err);

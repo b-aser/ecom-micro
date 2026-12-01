@@ -8,7 +8,7 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 
-export const catagories = pgTable("catagories", {
+export const categories = pgTable("categories", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
   name: varchar("name").notNull(),
   slug: varchar("slug").unique().notNull(),
@@ -26,8 +26,8 @@ export const products = pgTable("products", {
   sizes: varchar("sizes").array(),
   colors: varchar("colors").array(),
   images: json("images").notNull(),
-  catagorySlug: varchar("catagory_slug").references(() => catagories.slug, {
-    onDelete: "cascade",
+  categorySlug: varchar("catagory_slug").references(() => categories.slug, {
+    onDelete: "cascade",onUpdate: "cascade"
   }).notNull(),
 
   createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -36,17 +36,17 @@ export const products = pgTable("products", {
 
 //------------------Relations----------------------
 export const productRelations = relations(products, ({ one }) => ({
-  catagory: one(catagories, {
-    fields: [products.catagorySlug],
-    references: [catagories.slug],
+  catagory: one(categories, {
+    fields: [products.categorySlug],
+    references: [categories.slug],
   }),
 }));
 
-export const catagoryRelations = relations(catagories, ({ many }) => ({
+export const catagoryRelations = relations(categories, ({ many }) => ({
   products: many(products),
 }));
 
 
 // ----------------Types---------------------------
 export type Products = typeof products.$inferSelect;
-export type Catagories = typeof catagories.$inferSelect;
+export type Catagories = typeof categories.$inferSelect;

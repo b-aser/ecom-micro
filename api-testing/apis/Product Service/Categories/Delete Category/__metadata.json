@@ -2,9 +2,9 @@
   "$schema": "https://assets.requestly.com/local/v1.21.0/metadata.json",
   "type": "api",
   "entryType": "http",
-  "id": "27adf231-33f1-40cc-87a1-7843f17727ae",
+  "id": "d8c0be47-8b98-48e3-af04-ca49720c9a37",
   "rank": "",
-  "url": "{{PRODOCT_SERVICE_URL}}/products?category=t-shirts",
-  "method": "GET",
+  "url": "{{PRODOCT_SERVICE_URL}}/categories/4",
+  "method": "DELETE",
   "contentType": "none"
 }

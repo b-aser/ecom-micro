@@ -1,4 +1,4 @@
-import { catagories, db, products } from "@repo/product-db";
+import { categories, db, products } from "@repo/product-db";
 import { and, asc, desc, eq, ilike, type InferInsertModel } from "drizzle-orm";
 import type { Context } from "hono";
 import type { AuthEnv } from "../middleware/authMiddleware.js";
@@ -41,10 +41,40 @@ export const createProduct = async (c: Context<AuthEnv>) => {
 };
 
 export const updateProduct = async (c: Context<AuthEnv>) => {
+  const id = Number(c.req.param("id"));
+  if (!Number.isInteger(id)) {
+    return c.json({ message: "Invalid product id!" }, 400);
+  }
 
+  const data: Partial<UpdateProduct> = await c.req.json();
+
+  const [updatedProduct] = await db
+    .update(products)
+    .set(data)
+    .where(eq(products.id, id))
+    .returning();
+
+  if (!updatedProduct) {
+    return c.json({ message: "Product not found!" }, 404);
+  }
+
+  return c.json({ product: updatedProduct }, 200);
 };
 
-export const deleteProduct = async (c: Context<AuthEnv>) => {};
+export const deleteProduct = async (c: Context<AuthEnv>) => {
+  const id = Number(c.req.param("id"));
+  if (!Number.isInteger(id)) {
+    return c.json({ message: "Invalid product id!" }, 400);
+  }
+
+  const deletedProduct = await db.delete(products).where(eq(products.id, id));
+
+  if (!deletedProduct) {
+    return c.json({ message: "Product not found!" }, 404);
+  }
+
+  return c.json({ product: deletedProduct }, 200);
+};
 
 export const getProducts = async (c: Context<AuthEnv>) => {
   const { sort, category, search, limit } = c.req.query();
@@ -67,10 +97,10 @@ export const getProducts = async (c: Context<AuthEnv>) => {
   const query = db
     .select()
     .from(products)
-    .innerJoin(catagories, eq(products.catagorySlug, catagories.slug))
+    .innerJoin(categories, eq(products.categorySlug, categories.slug))
     .where(
       and(
-        category ? eq(catagories.slug, category) : undefined,
+        category ? eq(categories.slug, category) : undefined,
         search ? ilike(products.name, `%${search}%`) : undefined,
       ),
     )

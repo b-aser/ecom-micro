@@ -1,0 +1,10 @@
+{
+  "$schema": "https://assets.requestly.com/local/v1.21.0/metadata.json",
+  "type": "api",
+  "entryType": "http",
+  "id": "27adf231-33f1-40cc-87a1-7843f17727ae",
+  "rank": "a1",
+  "url": "{{PRODOCT_SERVICE_URL}}/products?category=t-shirts",
+  "method": "GET",
+  "contentType": "none"
+}
