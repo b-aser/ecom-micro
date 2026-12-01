@@ -1,7 +1,14 @@
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { jwtMiddleware, AuthEnv, adminOnly } from "./middleware/authMiddleware.js";
+import {
+  jwtMiddleware,
+  AuthEnv,
+  adminOnly,
+} from "./middleware/authMiddleware.js";
+import productRoute from "./routes/product.route.js";
+import catagoryRoute from "./routes/catagory.route.js";
+import { error } from "console";
 
 const app = new Hono<AuthEnv>();
 
@@ -26,8 +33,23 @@ app.get("/test", jwtMiddleware, (c) => {
   const user = c.get("user");
   return c.json({
     message: "Product Service authenticated",
-    userId:user.id,
+    userId: user.id,
   });
+});
+
+app.route("/products", productRoute);
+app.route("/catagories", catagoryRoute);
+
+app.onError((err, c) => {
+  console.log(err);
+  console.error((err as any).cause);
+  return c.json(
+    {
+      message: err.message || "Internal Server Error",
+      cause: (err as any).cause,
+    },
+    (err as any).status || 500,
+  );
 });
 
 serve(

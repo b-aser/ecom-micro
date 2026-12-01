@@ -1,0 +1,6 @@
+{
+  "$schema": "https://assets.requestly.com/local/v1.21.0/body.json",
+  "contentType": "raw",
+  "raw": "{\n  \"name\": \"Polo CoreFit T-Shirt\",\n  \"shortDescription\": \"Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.\",\n  \"description\": \"Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.\",\n  \"price\": 69.9,\n  \"sizes\": [\"s\", \"m\", \"l\", \"xl\", \"xxl\"],\n  \"colors\": [\"gray\", \"purple\"],\n  \"images\": {\n    \"gray\": \"/products/1g.png\",\n    \"purple\": \"/products/1p.png\",\n  },\n  \"catagorySlug\":\"t-shirts\"\n}\n",
+  "rawContentType": "application/json"
+}

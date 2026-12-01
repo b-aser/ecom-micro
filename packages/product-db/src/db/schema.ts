@@ -1,5 +1,6 @@
 import { relations } from "drizzle-orm";
 import {
+  doublePrecision,
   integer,
   json,
   pgTable,
@@ -7,10 +8,10 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 
-export const catagory = pgTable("catagory", {
+export const catagories = pgTable("catagories", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
-  name: varchar("name"),
-  slug: varchar("slug").unique(),
+  name: varchar("name").notNull(),
+  slug: varchar("slug").unique().notNull(),
 
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
@@ -18,16 +19,16 @@ export const catagory = pgTable("catagory", {
 
 export const products = pgTable("products", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
-  name: varchar("name"),
-  shortDescription: varchar("short_description"),
-  description: varchar("description"),
-  price: integer("price"),
+  name: varchar("name").notNull(),
+  shortDescription: varchar("short_description").notNull(),
+  description: varchar("description").notNull(),
+  price: doublePrecision("price").notNull(),
   sizes: varchar("sizes").array(),
   colors: varchar("colors").array(),
-  images: json("images"),
-  catagorySlug: varchar("catagory_slug").references(() => catagory.slug, {
+  images: json("images").notNull(),
+  catagorySlug: varchar("catagory_slug").references(() => catagories.slug, {
     onDelete: "cascade",
-  }),
+  }).notNull(),
 
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
@@ -35,12 +36,17 @@ export const products = pgTable("products", {
 
 //------------------Relations----------------------
 export const productRelations = relations(products, ({ one }) => ({
-  catagory: one(catagory, {
+  catagory: one(catagories, {
     fields: [products.catagorySlug],
-    references: [catagory.slug],
+    references: [catagories.slug],
   }),
 }));
 
-export const catagoryRelations = relations(catagory, ({ many }) => ({
+export const catagoryRelations = relations(catagories, ({ many }) => ({
   products: many(products),
 }));
+
+
+// ----------------Types---------------------------
+export type Products = typeof products.$inferSelect;
+export type Catagories = typeof catagories.$inferSelect;
